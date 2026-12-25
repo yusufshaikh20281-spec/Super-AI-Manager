@@ -1,0 +1,6 @@
+{
+  "name": "Super AI Manager – Ultimate Edition",
+  "description": "Independent Manifest V3 browser extension architecture and workspace blueprint for local-first ChatGPT conversation management, archiving, exports, prompt workflows, and sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

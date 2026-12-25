@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Super AI Manager – Ultimate Edition</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <img class="brand-icon" src="../assets/icons/icon-32.png" alt="" width="24" height="24">
+          <div class="brand-text">
+            <span class="brand-title">Super AI Manager</span>
+            <span class="brand-sub">Ultimate Edition · v1.0.0</span>
+          </div>
+        </div>
+        <button id="btn-close-nav" type="button" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          ×
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Workspace sections">
+        <button type="button" class="nav-item is-active" data-view="calendar" aria-current="page">Calendar</button>
+        <button type="button" class="nav-item" data-view="conversations">All Conversations</button>
+        <button type="button" class="nav-item" data-view="archive">Archive</button>
+        <button type="button" class="nav-item" data-view="folders">Folders</button>
+        <button type="button" class="nav-item" data-view="tags">Tags</button>
+        <button type="button" class="nav-item" data-view="prompts">Prompt Studio</button>
+        <button type="button" class="nav-item" data-view="exports">Export Center</button>
+        <button type="button" class="nav-item" data-view="sync">Sync</button>
+        <button type="button" class="nav-item" data-view="diagnostics">Diagnostics</button>
+        <button type="button" class="nav-item" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="sidebar-stats" class="sidebar-stats">Loading local archive…</div>
+        <button id="btn-theme-toggle" type="button" class="btn btn-secondary btn-full">Switch theme</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-nav" type="button" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            ☰
+          </button>
+          <h1 id="view-title" class="topbar-title">Calendar</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-refresh" type="button" class="btn btn-secondary">Refresh</button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- View containers rendered safely via textContent / DOM builders -->
+        <section id="view-root" class="view-root" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Accessible Confirmation Dialog -->
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <h2 id="confirm-title" class="modal-title">Confirm action</h2>
+      <p id="confirm-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="confirm-ok" type="button" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

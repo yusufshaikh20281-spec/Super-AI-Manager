@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super AI Manager – Database Test Runner (Step 3)</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; background: #0f172a; color: #f1f5f9; }
+      h1 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+      p { color: #94a3b8; font-size: 0.875rem; margin-top: 0; }
+      button { background: #0d9488; color: #fff; border: 0; padding: 0.55rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+      button:hover { background: #0f766e; }
+      #summary { margin: 1rem 0; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+      li { padding: 0.75rem 1rem; border: 1px solid #334155; border-radius: 6px; background: #1e293b; font-size: 0.875rem; }
+      li.pass { border-color: #16a34a; }
+      li.fail { border-color: #dc2626; }
+      pre { color: #fca5a5; white-space: pre-wrap; margin: 0.5rem 0 0; font-size: 0.8rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Super AI Manager – Database &amp; Settings Tests (Native IndexedDB)</h1>
+    <p>Runs the complete Step 3 test suite directly against your browser&apos;s native IndexedDB engine.</p>
+    <button id="run">Run Database Tests</button>
+    <div id="summary"></div>
+    <ul id="results"></ul>
+    <script type="module" src="./database-runner.js"></script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Super AI Manager – Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sp-shell">
+    <header class="sp-header">
+      <div class="brand">
+        <img class="brand-icon" src="../assets/icons/icon-32.png" alt="" width="20" height="20">
+        <div class="brand-text">
+          <h1 class="brand-title">Super AI Manager</h1>
+          <span class="brand-sub">Date-Wise Companion</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="sp-btn-theme" type="button" class="icon-btn" aria-label="Switch theme" title="Switch theme">◐</button>
+        <button id="sp-btn-dashboard" type="button" class="btn btn-secondary btn-sm">Dashboard</button>
+      </div>
+    </header>
+
+    <nav class="sp-tabs" role="tablist" aria-label="Side panel views">
+      <button type="button" role="tab" class="sp-tab is-active" data-tab="dates" aria-selected="true">By Date</button>
+      <button type="button" role="tab" class="sp-tab" data-tab="recent" aria-selected="false">Recent</button>
+      <button type="button" role="tab" class="sp-tab" data-tab="search" aria-selected="false">Search</button>
+    </nav>
+
+    <div id="sp-status" class="status-bar" role="status" aria-live="polite" hidden></div>
+
+    <main id="sp-main" class="sp-main" aria-live="polite">
+      <section id="sp-panel-dates" class="sp-panel" role="tabpanel" aria-label="Date-wise conversation browsing">
+        <div class="date-controls">
+          <button id="sp-prev-day" type="button" class="icon-btn" aria-label="Previous day">‹</button>
+          <input id="sp-date-input" type="date" class="input date-input" aria-label="Select date">
+          <button id="sp-next-day" type="button" class="icon-btn" aria-label="Next day">›</button>
+          <button id="sp-btn-today" type="button" class="btn btn-secondary btn-sm">Today</button>
+        </div>
+        <div class="date-meta-row">
+          <span id="sp-tz-label" class="meta-text">Local timezone</span>
+          <button id="sp-open-date-in-dash" type="button" class="link-btn">Open date in reader</button>
+        </div>
+        <div id="sp-date-summary" class="date-chips" aria-label="Dates with conversations"></div>
+        <div id="sp-date-list" class="conv-list"></div>
+      </section>
+
+      <section id="sp-panel-recent" class="sp-panel" role="tabpanel" aria-label="Recent conversations" hidden>
+        <div class="panel-head">
+          <span class="meta-text">Latest local chats</span>
+          <button id="sp-refresh-recent" type="button" class="link-btn">Refresh</button>
+        </div>
+        <div id="sp-recent-list" class="conv-list"></div>
+      </section>
+
+      <section id="sp-panel-search" class="sp-panel" role="tabpanel" aria-label="Search conversations" hidden>
+        <form id="sp-search-form" class="search-form">
+          <div class="search-row">
+            <input id="sp-search-input" type="search" class="input" placeholder="Search titles or messages…" aria-label="Search conversations">
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+          </div>
+          <label class="checkbox-row">
+            <input id="sp-search-messages" type="checkbox" checked>
+            <span>Include message text</span>
+          </label>
+        </form>
+        <div id="sp-truncation-note" class="notice" role="status" hidden>
+          Message search reached its scan limit. Results may be incomplete; open Dashboard to filter by date, folder, or tag.
+        </div>
+        <div id="sp-search-list" class="conv-list"></div>
+      </section>
+    </main>
+
+    <footer class="sp-footer">
+      <button id="sp-link-calendar" type="button" class="link-btn">Calendar</button>
+      <button id="sp-link-archive" type="button" class="link-btn">Archive</button>
+      <button id="sp-link-settings" type="button" class="link-btn">Settings</button>
+    </footer>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

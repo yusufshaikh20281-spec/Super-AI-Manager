@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Super AI Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img class="brand-icon" src="../assets/icons/icon-32.png" alt="" width="22" height="22">
+        <div class="brand-text">
+          <h1 class="brand-title">Super AI Manager</h1>
+          <span id="popup-context" class="brand-sub">Local-first workspace</span>
+        </div>
+      </div>
+      <button id="btn-popup-theme" type="button" class="icon-btn" aria-label="Switch theme" title="Switch theme">◐</button>
+    </header>
+
+    <div id="popup-status" class="status-bar" role="status" aria-live="polite" hidden></div>
+
+    <section class="stats-grid" aria-label="Archive summary">
+      <div class="stat-cell">
+        <span class="stat-label">Chats</span>
+        <strong id="stat-conversations" class="stat-value">–</strong>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">Messages</span>
+        <strong id="stat-messages" class="stat-value">–</strong>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">Prompts</span>
+        <strong id="stat-prompts" class="stat-value">–</strong>
+      </div>
+    </section>
+
+    <section class="primary-launchers" aria-label="Primary views">
+      <button id="btn-open-calendar" type="button" class="btn btn-primary btn-full">Open Date-Wise Chat Reader</button>
+      <div class="launcher-row">
+        <button id="btn-open-dashboard" type="button" class="btn btn-secondary">Dashboard</button>
+        <button id="btn-open-sidepanel" type="button" class="btn btn-secondary">Side Panel</button>
+      </div>
+    </section>
+
+    <section class="quick-search" aria-label="Search conversations">
+      <form id="popup-search-form" class="search-row">
+        <input id="popup-search-input" type="search" class="input" placeholder="Search conversations…" aria-label="Search conversations">
+        <button type="submit" class="btn btn-secondary">Search</button>
+        <button id="btn-popup-clear-search" type="button" class="icon-btn" aria-label="Clear search" hidden>×</button>
+      </form>
+      <div id="popup-truncation-note" class="notice" role="status" hidden>
+        Message search reached its scan limit. Open Dashboard for narrowed filters.
+      </div>
+    </section>
+
+    <section class="recent-section" aria-labelledby="popup-list-heading">
+      <div class="section-head">
+        <h2 id="popup-list-heading" class="section-title">Recent conversations</h2>
+        <button id="btn-popup-refresh" type="button" class="link-btn">Refresh</button>
+      </div>
+      <div id="popup-list-root" class="results-list" aria-live="polite"></div>
+    </section>
+
+    <nav class="quick-links" aria-label="Quick navigation">
+      <button id="btn-open-archive" type="button" class="link-chip">Archive</button>
+      <button id="btn-open-settings" type="button" class="link-chip">Settings</button>
+    </nav>
+
+    <footer class="popup-footer">
+      <span>v1.0.0 · Local storage only</span>
+      <span id="popup-fallback-note" class="fallback-note" hidden>Tab fallback active</span>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
